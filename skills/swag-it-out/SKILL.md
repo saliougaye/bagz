@@ -22,7 +22,26 @@ These skills bring craft, not process. If one of them has its own questions or c
 
 Mobile apps have no dedicated skill yet. For those, lean on the skills above where they still apply, design for a phone-sized viewport and touch, and say plainly that no mobile-specific skill was used.
 
-If one of these skills is not installed or cannot be loaded, do not stop: carry on with the others, do the missing part by your own judgement, and tell the user which one was missing.
+### When a skill is missing
+
+On a machine set up differently, some of these skills may not be installed. Before you start, find out which ones are missing, and ask the user once whether to install them. Name the missing skills in the question, and say where each one comes from. Use the `AskUserQuestion` tool if you have it. Offer "install them" first and "carry on without them" second. This question is about the environment, not the design, so it does not count as an approval step.
+
+| Skill | Source (GitHub) |
+|---|---|
+| `design-taste-frontend` | `Leonxlnx/taste-skill` |
+| `better-ui` | `jakubkrehel/skills` |
+| `emil-design-eng` | `emilkowalski/skills` |
+| `web-design-engineer` | `ConardLi/garden-skills` |
+
+If the user says yes, install each missing skill globally with the `skills` CLI. You need Node for this. If you know which agent you are running in, add `-a <agent>` (for example `-a claude-code`):
+
+```bash
+npx -y skills@latest add emilkowalski/skills --skill emil-design-eng -g -y
+```
+
+A skill installed during a session may not show up in the Skill tool until the next session. So do not wait for it to appear. Read the installed `SKILL.md` yourself with the file-reading tool, and follow it as if you had loaded it. The CLI prints where it put the skill, usually `~/.agents/skills/<name>/` or the agent's own skills folder.
+
+If the user says no, or the install fails, do not stop. Carry on with the skills you have, do the missing part with your own judgement, and in the hand-over tell the user which skills were missing.
 
 ## Choose where the proposal lives
 

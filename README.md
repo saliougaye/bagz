@@ -43,7 +43,7 @@ Then run `/bro-explain`, or just ask for a guide: the skill triggers on its own.
 | Skill | Needs |
 |---|---|
 | `bro-explain` | Python 3 (build), Node 22+ and Google Chrome (checks only; set `CHROME=/path/to/chrome` if it is not in the default place) |
-| `swag-it-out` | The design skills it calls (`design-taste-frontend`, `better-ui`, `emil-design-eng`, `web-design-engineer`) installed in the same environment; it keeps going without any that are missing |
+| `swag-it-out` | The design skills it calls (`design-taste-frontend`, `better-ui`, `emil-design-eng`, `web-design-engineer`) installed in the same environment. If some are missing, it offers to install them with `npx skills` (needs Node). If you say no, it carries on without them. |
 | `bless-this-pr` | GitHub CLI (`gh`) logged in |
 
 The guides themselves need only a browser: they work offline from `file://`.
