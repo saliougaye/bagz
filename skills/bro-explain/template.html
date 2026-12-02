@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ FIXED CSS: never changes from one page to the next ============ */
+/* Fixed labels: English by default, Italian when <html lang="it">. Another language = one more :root:lang() block. */
+:root { --l-prev: "Previous"; --l-next: "Next"; --l-menu: "Menu"; --l-short: "In short"; --l-note: "Note"; --l-warn: "Warning"; --l-open: "To decide"; --l-pick: "Pick"; --l-theme: "Light / Dark"; }
+:root:lang(it) { --l-prev: "Precedente"; --l-next: "Successiva"; --l-menu: "Menu"; --l-short: "In breve"; --l-note: "Nota"; --l-warn: "Attenzione"; --l-open: "Da decidere"; --l-pick: "Scelta"; --l-theme: "Chiaro / Scuro"; }
+:root {
+  --font-title: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --bg:#F3EEE4; --surface:#FAF6EE; --surface2:#EAE3D6; --ink:#26221C; --muted:#736B5F; --line:#DDD4C4;
+  --accent:#2F5D46; --accent-soft:#D3DFD2; --second:#7A2E3A; --second-soft:#EBD6D3;
+  --info:#27456F; --info-soft:#D2DBE7; --open:#8A6420; --open-soft:#EDE0C4;
+  --c2: color-mix(in srgb, var(--accent) 55%, var(--surface)); --c4: color-mix(in srgb, var(--muted) 28%, var(--surface));
+  --radius: 14px;
+}
+html[data-theme="dark"] {
+  --bg:#2B2824; --surface:#34312C; --surface2:#3F3B35; --ink:#EEE7DB; --muted:#B3A99B; --line:#4B463F;
+  --accent:#93C4A4; --accent-soft:#35483C; --second:#E29AA3; --second-soft:#54343A;
+  --info:#9AB9E4; --info-soft:#33425A; --open:#E0BC78; --open-soft:#4D4129;
+}
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) {
+  --bg:#2B2824; --surface:#34312C; --surface2:#3F3B35; --ink:#EEE7DB; --muted:#B3A99B; --line:#4B463F;
+  --accent:#93C4A4; --accent-soft:#35483C; --second:#E29AA3; --second-soft:#54343A;
+  --info:#9AB9E4; --info-soft:#33425A; --open:#E0BC78; --open-soft:#4D4129;
+} }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16.5px/1.68 var(--font-body); -webkit-font-smoothing: antialiased; }
+/* ---------- Text ---------- */
+.eyebrow { display: flex; align-items: center; gap: 12px; margin: 0; }
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--muted); }
+h1, h2, h3, .kpi b, .pull, .oname { font-family: var(--font-title); font-weight: 600; letter-spacing: -0.03em; }
+h1 { font-size: clamp(34px, 5vw, 50px); line-height: 1.04; margin: 18px 0 20px; text-wrap: balance; }
+h1 em, .pull em { font-style: normal; color: var(--accent); }
+.lede { font-size: 19px; line-height: 1.6; color: var(--muted); margin: 0; max-width: 58ch; text-wrap: pretty; }
+section { counter-increment: sec; padding-top: 60px; scroll-margin-top: 16px; }
+h2 { font-size: 30px; line-height: 1.15; margin: 0 0 18px; display: flex; align-items: baseline; gap: 14px; text-wrap: balance; }
+h2::before { content: counter(sec, decimal-leading-zero); color: var(--accent); flex: none; }
+h3 { font-size: 21px; line-height: 1.2; margin: 28px 0 8px; }
+p { margin: 0 0 16px; max-width: 66ch; text-wrap: pretty; }
+.hero + .kpis { margin-top: 36px; }
+section > * + :is(.kpis, .tbl, .options, .chart, .flow, .phases, .layers, .steps, .scards, .callout, .pull, .seq, .shot) { margin-top: 22px; }
+section > :is(.tbl, .options, .chart, .flow, .phases, .layers, .scards, .callout, .seq, .shot) + p { margin-top: 22px; }
+.muted { color: var(--muted); } .r { text-align: right; }
+main a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.card, .kpi, .tbl, .opt, .chart, .node, .layers, .scards > div, .seq, .pager a { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+
+/* ---------- Tags ---------- */
+.tag { display: inline-block; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 10.5px; white-space: nowrap; }
+.tag.alt { background: var(--second-soft); color: var(--second); }
+.tag.info { background: var(--info-soft); color: var(--info); }
+.tag.open { background: var(--open-soft); color: var(--open); }
+.tag.flat { background: var(--surface2); color: var(--muted); }
+.tag.solid { background: var(--accent); color: var(--bg); }
+
+/* ---------- Key numbers ---------- */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.kpi { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 18px; }
+.kpi b { grid-column: 1 / -1; font-size: 30px; line-height: 1.1; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.kpi small { grid-column: 1 / -1; font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+/* ---------- Tables ---------- */
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+th { white-space: nowrap; }
+td:first-child { color: var(--muted); }
+td.name { color: var(--ink); }
+tr.best td { background: var(--accent-soft); }
+.y { color: var(--accent); font-weight: 600; } .n { color: var(--muted); }
+/* comparison: data-best="N" highlights column N and labels it "Pick" */
+.cmp th { vertical-align: bottom; padding: 22px 16px 16px; text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-size: 14px; border-bottom: 2px solid var(--ink); white-space: normal; }
+.cmp th b { display: block; font-family: var(--font-title); font-weight: 600; letter-spacing: -0.03em; font-size: 22px; line-height: 1.2; color: var(--ink); }
+.cmp th small { display: block; font-size: 14px; margin-top: 2px; }
+.cmp[data-best="2"] :is(td, th):nth-child(2), .cmp[data-best="3"] :is(td, th):nth-child(3),
+.cmp[data-best="4"] :is(td, th):nth-child(4), .cmp[data-best="5"] :is(td, th):nth-child(5) { background: var(--accent-soft); }
+.cmp[data-best="2"] td:nth-child(2), .cmp[data-best="3"] td:nth-child(3), .cmp[data-best="4"] td:nth-child(4), .cmp[data-best="5"] td:nth-child(5) { font-weight: 500; }
+.cmp[data-best="2"] th:nth-child(2), .cmp[data-best="3"] th:nth-child(3), .cmp[data-best="4"] th:nth-child(4), .cmp[data-best="5"] th:nth-child(5) { box-shadow: inset 0 3px 0 var(--accent); }
+.cmp[data-best="2"] th:nth-child(2)::before, .cmp[data-best="3"] th:nth-child(3)::before, .cmp[data-best="4"] th:nth-child(4)::before, .cmp[data-best="5"] th:nth-child(5)::before {
+  content: var(--l-pick); display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 99px; background: var(--accent); color: var(--bg);
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; }
+
+/* ---------- Options ---------- */
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.options:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }
+.opt { padding: 20px 18px; }
+.opt.pick { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.opt h3 { margin: 10px 0 6px; }
+.opt p { font-size: 14.5px; color: var(--muted); line-height: 1.55; margin: 0; }
+.pm { list-style: none; padding: 0; margin: 14px 0 0; font-size: 14.5px; line-height: 1.45; }
+.pm li { display: flex; gap: 10px; padding: 4px 0; }
+.pm li::before { content: "+"; font-family: var(--font-mono); color: var(--accent); }
+.pm li.no::before { content: "−"; color: var(--second); }
+
+/* ---------- Charts ---------- */
+.chart { margin: 0; padding: 22px 22px 16px; }
+figcaption { margin-top: 14px; }
+/* vertical bars: --h from 0 to 100 */
+.vbars { display: flex; gap: 10px; align-items: flex-end; height: 196px; border-bottom: 1px solid var(--line); margin-bottom: 26px; }
+.vbars > div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; height: 100%; }
+.vbars > div::before { content: ""; order: 2; width: 100%; max-width: 46px; height: calc(var(--h) * 1.5px); border-radius: 4px 4px 0 0; background: var(--c4); }
+.vbars > .hi::before { background: var(--accent); }
+.vbars b { order: 1; font: 400 11px var(--font-mono); color: var(--muted); margin-bottom: 5px; white-space: nowrap; }
+.vbars .hi b { color: var(--ink); font-weight: 500; }
+.vbars span { position: absolute; top: 100%; margin-top: 7px; font: 400 11px var(--font-mono); color: var(--muted); }
+/* horizontal bars: --w from 0 to 100 */
+.hbars { display: grid; grid-template-columns: max-content 1fr max-content; gap: 12px 14px; align-items: center; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.hbars i { height: 14px; border-radius: 4px; background: var(--c4); width: calc(var(--w) * 1%); }
+.hbars i.hi { background: var(--accent); }
+.hbars span { color: var(--muted); } .hbars b { font-weight: 400; text-align: right; }
+/* line: points on a 100 × 50 grid, y=0 at the top */
+.line svg { display: block; width: 100%; height: 170px; overflow: visible; border-bottom: 1px solid var(--line); }
+.line polyline, .spark polyline { fill: none; stroke: var(--accent); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.line polygon { fill: var(--accent-soft); opacity: .55; }
+.line .x { display: flex; justify-content: space-between; margin-top: 8px; font: 400 11px var(--font-mono); color: var(--muted); }
+.spark { width: 90px; height: 26px; display: block; overflow: visible; }
+.spark polyline { stroke-width: 1.75; }
+.spark.bad polyline { stroke: var(--second); } .spark.flat polyline { stroke: var(--muted); }
+/* pie: conic-gradient in style; --m = midpoint of the slice in % */
+.pie { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: center; padding: 28px 32px; }
+.disc { width: 300px; aspect-ratio: 1; border-radius: 50%; position: relative; }
+.disc span { position: absolute; left: 50%; top: 50%; width: 92px; text-align: center; font-size: 11.5px; line-height: 1.25; color: var(--ink);
+  transform: translate(-50%, -50%) rotate(calc(var(--m) * 3.6deg)) translateY(-98px) rotate(calc(var(--m) * -3.6deg)); }
+.disc span.on { color: var(--bg); }
+.disc span b { display: block; font-family: var(--font-title); font-size: 19px; letter-spacing: -0.03em; }
+.ptotal { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.ptotal b { font-family: var(--font-title); font-size: 28px; letter-spacing: -0.03em; line-height: 1; }
+.plegend { display: grid; grid-template-columns: 10px 1fr auto; gap: 12px 14px; align-items: center; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.plegend i { width: 10px; height: 10px; border-radius: 3px; }
+.c1 { background: var(--accent); } .c2 { background: var(--c2); } .c3 { background: var(--second); } .c4 { background: var(--c4); } .c5 { background: var(--info); } .c6 { background: var(--open); }
+
+/* ---------- Diagrams ---------- */
+.flow { display: flex; gap: 34px; align-items: stretch; }
+.node { flex: 1; padding: 14px; text-align: center; font-size: 14.5px; line-height: 1.35; position: relative; }
+.node b { display: block; font-weight: 500; }
+.node small { color: var(--muted); font-size: 12.5px; }
+.node.on, .layer i.on { background: var(--accent-soft); border-color: var(--accent); }
+.node + .node::before { content: "→"; position: absolute; left: -25px; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); color: var(--muted); }
+.phases { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: relative; }
+.phases::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--line); }
+.phase { position: relative; padding: 26px 14px 0 0; font-size: 14.5px; line-height: 1.4; }
+.phase::before { content: ""; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); }
+.phase.done::before { background: var(--accent); border-color: var(--accent); }
+.phase.now::before { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.phase b { display: block; font-weight: 500; }
+.phase small { color: var(--muted); display: block; }
+.layers { display: grid; gap: 8px; padding: 20px; }
+.layer { display: grid; grid-template-columns: 110px 1fr; gap: 8px 14px; align-items: center; }
+.layer > div { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+.layer i { font-style: normal; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; text-align: center; font-size: 14px; line-height: 1.35; }
+.layer + .layer::before { content: "↓"; grid-column: 2; text-align: center; color: var(--muted); font: 12px/1 var(--font-mono); }
+
+/* ---------- Steps ---------- */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; column-gap: 16px; padding-bottom: 22px; position: relative; }
+.steps li::before { content: counter(s); grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); font-family: var(--font-mono); font-size: 13px; color: var(--accent); z-index: 1; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 16.5px; top: 34px; bottom: 0; width: 1px; background: var(--line); }
+.steps b { font-weight: 500; margin-top: 4px; }
+.steps span { grid-column: 2; color: var(--muted); font-size: 15px; }
+.scards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; counter-reset: s; }
+.scards > div { counter-increment: s; padding: 18px; line-height: 1.5; }
+.scards > div::before { content: counter(s, decimal-leading-zero); display: block; font-family: var(--font-title); font-weight: 600; font-size: 28px; color: var(--accent); line-height: 1; margin-bottom: 14px; }
+.scards b { display: block; font-weight: 500; } .scards span { color: var(--muted); font-size: 15px; }
+
+/* ---------- Callouts: green in short, blue note, burgundy warning, ochre to decide ---------- */
+.callout { --c: var(--accent); --cs: var(--accent-soft); border-left: 2px solid var(--c); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; padding: 20px 22px; font-size: 17px; line-height: 1.55; max-width: none; }
+.callout::before { content: var(--l-short); display: table; margin-bottom: 10px; padding: 2px 8px; border-radius: 99px; background: var(--cs); color: var(--c); font-size: 10.5px; }
+.callout.info { --c: var(--info); --cs: var(--info-soft); } .callout.info::before { content: var(--l-note); }
+.callout.warn { --c: var(--second); --cs: var(--second-soft); } .callout.warn::before { content: var(--l-warn); }
+.callout.open { --c: var(--open); --cs: var(--open-soft); } .callout.open::before { content: var(--l-open); }
+.callout[data-label]::before { content: attr(data-label); }
+.pull { margin: 22px 0 0; padding: 24px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); font-size: 29px; line-height: 1.2; text-wrap: balance; }
+.pull cite { display: block; margin-top: 12px; font: 400 13px var(--font-mono); letter-spacing: .04em; color: var(--muted); }
+
+/* ---------- Image ---------- */
+.shot { margin: 0; } .shot img { display: block; width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
+
+/* ---------- Layout: pages on the left, reading column ---------- */
+.shell { display: grid; grid-template-columns: 240px minmax(0, 720px); gap: 0 64px; justify-content: center; padding: 0 28px 120px; }
+.side { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; padding: 40px 0; }
+main { min-width: 0; }
+article.page { counter-reset: sec; }
+.hero { padding-top: 64px; }
+.side .g, .side .toc a::before, .pager a::before, .eyebrow, .k, th, .tag, figcaption, h2::before, .callout::before, #theme, .menu, .is-zone, .is-info .k {
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; font-weight: 400; color: var(--muted); }
+.brand { display: block; font: 600 20px/1.2 var(--font-title); letter-spacing: -0.03em; color: var(--ink); text-decoration: none; margin-bottom: 10px; text-wrap: balance; }
+.side .g { margin: 26px 0 6px; }
+.side .pg { display: block; margin: 0 -10px; padding: 6px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 14.5px; line-height: 1.35; }
+.side .pg:hover { color: var(--ink); }
+.side .pg.on { color: var(--ink); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-weight: 500; }
+.side .toc { display: none; counter-reset: t; margin: 6px 0 10px 2px; }
+.side .toc.on { display: block; }
+.side .toc a { counter-increment: t; display: flex; gap: 10px; padding: 5px 0 5px 12px; border-left: 1.5px solid var(--line); color: var(--muted); text-decoration: none; font-size: 13.5px; line-height: 1.4; }
+.side .toc a::before { content: counter(t, decimal-leading-zero); font-size: 10.5px; color: var(--accent); padding-top: 2px; }
+.side .toc a:hover, .side .toc a.on { color: var(--ink); }
+.side .toc a.on { border-left-color: var(--accent); }
+.bar { display: none; }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 72px; }
+.pager a { display: block; padding: 16px 18px; color: var(--ink); text-decoration: none; font-weight: 500; line-height: 1.35; }
+.pager a::before { content: var(--l-prev); display: block; margin-bottom: 6px; }
+.pager a.next { grid-column: 2; text-align: right; }
+.pager a.next::before { content: var(--l-next); }
+.pager a:hover { border-color: var(--accent); }
+
+/* ---------- Sequence: who talks to whom, in order ---------- */
+.seq { --n: 3; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding: 18px 8px 14px; position: relative; }
+.seq::before { content: ""; position: absolute; inset: 40px 8px 14px; background: repeating-linear-gradient(90deg, transparent 0 calc(50% / var(--n) - .5px), var(--line) calc(50% / var(--n) - .5px) calc(50% / var(--n) + .5px), transparent calc(50% / var(--n) + .5px) calc(100% / var(--n))); }
+.seq > b { position: relative; z-index: 1; margin: 0 6px 8px; padding: 8px 6px; text-align: center; font-weight: 500; font-size: 14px; line-height: 1.3; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; }
+.seq > i { grid-column: 1 / -1; position: relative; font-style: normal; font-size: 13.5px; line-height: 1.3; text-align: center; color: var(--ink);
+  padding: 10px calc((var(--n) - max(var(--a), var(--b)) + .5) * 100% / var(--n)) 16px calc((min(var(--a), var(--b)) - .5) * 100% / var(--n)); }
+.seq > i::before { content: ""; position: absolute; bottom: 8px; height: 1.5px; background: var(--ink); left: calc((min(var(--a), var(--b)) - .5) * 100% / var(--n)); width: calc(max(var(--b) - var(--a), var(--a) - var(--b)) * 100% / var(--n)); }
+.seq > i::after { content: ""; position: absolute; bottom: 4px; border: 5px solid transparent; border-right: 0; border-left: 8px solid var(--ink); left: calc((var(--b) - .5) * 100% / var(--n) - 8px); }
+.seq > i.l::after { border-left: 0; border-right: 8px solid var(--ink); left: calc((var(--b) - .5) * 100% / var(--n)); }
+.seq > i.r { color: var(--muted); }
+.seq > i.r::before { background: repeating-linear-gradient(90deg, var(--muted) 0 5px, transparent 5px 9px); }
+.seq > i.r::after { border-left-color: var(--muted); border-right-color: var(--muted); }
+.seq > i.on { color: var(--accent); font-weight: 500; }
+.seq > i.on::before { background: var(--accent); height: 2px; }
+.seq > i.on::after { border-left-color: var(--accent); border-right-color: var(--accent); }
+
+/* ---------- Hand-drawn SVG: shapes and arrows that follow the theme ---------- */
+svg.sv { display: block; width: 100%; height: auto; overflow: visible; font: 400 13px var(--font-body); }
+.sv .b { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.sv .b.soft { fill: var(--bg); }
+.sv .b.on { fill: var(--accent-soft); stroke: var(--accent); }
+.sv .b.alt { fill: var(--second-soft); stroke: var(--second); }
+.sv .b.info { fill: var(--info-soft); stroke: var(--info); }
+.sv .b.open { fill: var(--open-soft); stroke: var(--open); }
+.sv .b.ghost { fill: none; stroke-dasharray: 5 4; }
+.sv text { fill: var(--ink); }
+.sv .t { font-weight: 500; text-anchor: middle; dominant-baseline: middle; }
+.sv .m { fill: var(--muted); font: 400 10.5px var(--font-mono); letter-spacing: .07em; text-transform: uppercase; }
+.sv .ln { fill: none; stroke: var(--muted); stroke-width: 1.5; marker-end: url(#ar); }
+.sv .ln.on { stroke: var(--accent); stroke-width: 2; marker-end: url(#ar-on); }
+.sv .ln.d { stroke-dasharray: 5 4; }
+.sv .ln.no { marker-end: none; }
+#ar path { fill: var(--muted); } #ar-on path { fill: var(--accent); }
+
+/* ---------- Iso: system map in isometric view ---------- */
+.iso-fig { container-type: inline-size; padding: 16px 14px 14px; }
+.iso { display: block; width: 100%; height: auto; overflow: visible; user-select: none; -webkit-user-select: none; --t-top: 15%; --t-l: 32%; --t-r: 50%; --t-plat: 7%; --t-tray: 15%; }
+html[data-theme="dark"] .iso { --t-top: 36%; --t-l: 16%; --t-r: 24%; --t-plat: 14%; --t-tray: 24%; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .iso { --t-top: 36%; --t-l: 16%; --t-r: 24%; --t-plat: 14%; --t-tray: 24%; } }
+.iso-fig .tone-n { --tone: var(--muted); } .iso-fig .tone-c1 { --tone: var(--accent); } .iso-fig .tone-c2 { --tone: var(--info); } .iso-fig .tone-c3 { --tone: var(--open); }
+.is-f { stroke: color-mix(in oklab, var(--tone) 45%, var(--ink)); stroke-width: 1; stroke-linejoin: round; stroke-opacity: .5; }
+.is-top { fill: color-mix(in oklab, var(--tone) var(--t-top), var(--surface)); }
+.is-l { fill: color-mix(in oklab, var(--tone) var(--t-l), var(--surface)); }
+.is-r { fill: color-mix(in oklab, var(--tone) var(--t-r), var(--surface)); }
+.is-plat .is-top { fill: color-mix(in oklab, var(--tone) var(--t-plat), var(--surface)); }
+.is-tray .is-top { fill: color-mix(in oklab, var(--tone) var(--t-tray), var(--surface)); }
+.is-tray .is-l, .is-tray .is-r { fill: color-mix(in oklab, var(--tone) 60%, var(--surface)); }
+.is-dash .is-f { stroke-dasharray: 4 3; stroke-opacity: .9; }
+.is-dash .is-top, .is-dash .is-l, .is-dash .is-r { fill-opacity: .42; }
+.is-ico { fill: none; stroke: color-mix(in oklab, var(--tone) 35%, var(--ink)); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.is-cd { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+.is-dash .is-cd { stroke-dasharray: 4 3; }
+.is-ct { font-family: var(--font-body); font-weight: 600; fill: var(--ink); text-anchor: middle; }
+.is-zl { font-family: var(--font-mono); letter-spacing: .07em; text-transform: uppercase; fill: var(--muted); }
+.is-lk { fill: none; stroke: color-mix(in oklab, var(--muted) 70%, var(--surface)); stroke-width: 2; stroke-linecap: round; transition: opacity .15s, stroke .15s; }
+.is-lk.dash { stroke-dasharray: 5 5; }
+.is-lk.is-on { stroke: var(--accent); stroke-width: 3; }
+.iso .is-b { cursor: pointer; outline: none; transition: opacity .15s; }
+.is-lift { transition: transform .18s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) and (pointer: fine) { .iso .is-b:hover .is-lift { transform: translateY(-5px); } }
+.iso .is-b[aria-pressed="true"] .is-lift { transform: translateY(-5px); }
+.is-ring { fill: none; stroke: none; stroke-width: 3; stroke-linejoin: round; }
+.iso .is-b:focus-visible .is-ring, .iso .is-b[aria-pressed="true"] .is-ring { stroke: var(--accent); }
+.iso .is-b:focus-visible .is-cd, .iso .is-b[aria-pressed="true"] .is-cd { stroke: var(--accent); stroke-width: 2; stroke-dasharray: none; }
+.iso.has-hl .is-b:not(.is-on) { opacity: .38; }
+.iso.has-hl .is-lk:not(.is-on) { opacity: .25; }
+.is-leg { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 4px 6px; font-size: 13px; color: var(--muted); }
+.is-leg span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.is-sw { display: inline-block; width: 12px; height: 12px; flex: none; border-radius: 3px; background: color-mix(in oklab, var(--tone) 55%, var(--surface)); border: 1px solid color-mix(in oklab, var(--tone) 70%, var(--ink)); }
+.is-sw.dash { background: transparent; border: 1.5px dashed var(--line); }
+.is-info { margin: 10px 4px 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; min-height: 3.2em; }
+.is-info p { margin: 4px 0 0; }
+.is-info b { font-weight: 600; }
+.is-info .rel { color: var(--muted); font-size: 13.5px; }
+.is-list { display: none; }
+.is-list .is-zone { display: flex; align-items: center; gap: 8px; margin: 12px 2px 6px; }
+.is-list div { display: flex; flex-wrap: wrap; gap: 6px; }
+.is-list button { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); font: 500 13.5px var(--font-body); cursor: pointer; }
+.is-list button.dash { border-style: dashed; }
+.is-list button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+@container (max-width: 600px) {
+  .is-list { display: block; }
+  .iso text, .iso .is-card { display: none; }
+  .iso .is-b { pointer-events: none; }
+}
+
+/* ---------- Code ---------- */
+code { font: 400 .86em var(--font-mono); background: var(--surface2); padding: 1px 5px; border-radius: 5px; }
+pre { margin: 22px 0 0; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; line-height: 1.55; }
+pre code { background: none; padding: 0; font-size: 13.5px; }
+pre + p { margin-top: 22px; }
+
+#theme::before { content: var(--l-theme); }
+#theme { position: fixed; right: 18px; bottom: 18px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 9px 14px; border-radius: 99px; cursor: pointer; z-index: 3; }
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); padding: 0 16px 100px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 4; margin: 0 -16px; padding: 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar .brand { margin: 0; font-size: 17px; }
+  .menu { flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 7px 12px; border-radius: 99px; cursor: pointer; }
+  .menu::before { content: var(--l-menu); }
+  .side { position: fixed; inset: 0 auto 0 0; z-index: 5; width: min(300px, 86vw); max-height: none; padding: 24px 20px; background: var(--bg); border-right: 1px solid var(--line); transform: translateX(-100%); visibility: hidden; transition: transform .22s cubic-bezier(.2, .8, .2, 1), visibility .22s; }
+  body.nav-open .side { transform: none; visibility: visible; }
+  body.nav-open::after { content: ""; position: fixed; inset: 0; z-index: 4; background: rgb(0 0 0 / .25); }
+  .hero { padding-top: 36px; }
+  .flow { flex-direction: column; gap: 30px; }
+  .node + .node::before { content: "↓"; left: 50%; top: -24px; transform: translateX(-50%); }
+  .phases { grid-auto-flow: row; gap: 18px; } .phases::before { display: none; }
+  .pie { grid-template-columns: 1fr; justify-items: center; } .disc { width: min(300px, 100%); }
+  .layer { grid-template-columns: 1fr; } .layer + .layer::before { grid-column: 1; }
+  .seq > b { font-size: 12.5px; margin: 0 3px 8px; } .seq > i { font-size: 12.5px; }
+  .pager { grid-template-columns: 1fr; } .pager a.next { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .side, .is-lift { transition: none; } }
+@media print { .side, .bar, .pager, #theme { display: none; } .shell { display: block; } article.page[hidden] { display: block; } section { break-inside: avoid; } }
+</style>
+<script>function iso(spec) { document.currentScript.parentElement.iso_ = spec; }</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker>
+<marker id="ar-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker>
+</defs></svg>
+<!-- CONTENT: one <article class="page"> per page, in reading order. See ELEMENTS.md. -->
+<!-- END CONTENT -->
+
+<button id="theme" type="button" aria-label="Theme"></button>
+<script>
+/* ============ FIXED SCRIPT: pages, sidebar, index, prev/next, theme, iso diagrams ============ */
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const root = document.documentElement, pages = $$("article.page");
+/* guide title and language come from the first page: <article class="page" data-guide="…" data-lang="it"> */
+if (pages[0]?.dataset.lang) root.lang = pages[0].dataset.lang;
+if (pages[0]?.dataset.guide) document.title = pages[0].dataset.guide;
+const W = { en: { service: "service", data: "data", network: "network", device: "device", onDemand: "on demand", hint: "Select a block to see what it does.", from: "Receives from", to: "Goes to" },
+  it: { service: "servizio", data: "dati", network: "rete", device: "dispositivo", onDemand: "su richiesta", hint: "Seleziona un blocco per vedere cosa fa.", from: "Riceve da", to: "Manda a" } }[root.lang.slice(0, 2)] || null;
+const T = W || { service: "service", data: "data", network: "network", device: "device", onDemand: "on demand", hint: "", from: "←", to: "→" };
+
+/* ---------- layout: wrap the pages, build the sidebar ---------- */
+const shell = document.createElement("div"); shell.className = "shell";
+const side = document.createElement("nav"); side.className = "side"; side.setAttribute("aria-label", "Index");
+const main = document.createElement("main");
+pages[0].before(shell); shell.append(side, main); main.append(...pages);
+const baseTitle = document.title, brand = esc(baseTitle), home = pages[0];
+home.id ||= "home";
+let nav = `<a class="brand" href="#${home.id}">${brand}</a>`, group;
+pages.forEach((p, i) => {
+  p.id ||= "p" + (i + 1);
+  p.title_ = p.dataset.nav || $("h1", p)?.textContent || p.id;
+  if (p.dataset.group && p.dataset.group !== group) { group = p.dataset.group; nav += `<p class="g">${esc(group)}</p>`; }
+  const secs = $$(":scope > section", p).filter(s => $("h2", s));
+  secs.forEach((s, j) => { s.id ||= `${p.id}-${j + 1}`; });
+  nav += `<a class="pg" href="#${p.id}" data-p="${p.id}">${esc(p.title_)}</a>`;
+  if (secs.length > 1) nav += `<div class="toc" data-p="${p.id}">${secs.map(s => `<a href="#${s.id}">${esc($("h2", s).textContent)}</a>`).join("")}</div>`;
+  const prev = pages[i - 1], next = pages[i + 1];
+  if (prev || next) p.insertAdjacentHTML("beforeend", `<nav class="pager">${prev ? `<a class="prev" href="#${prev.id}">${esc(prev.dataset.nav || $("h1", prev)?.textContent || prev.id)}</a>` : ""}${next ? `<a class="next" href="#${next.id}">${esc(next.dataset.nav || $("h1", next)?.textContent || next.id)}</a>` : ""}</nav>`);
+});
+side.innerHTML = nav;
+shell.insertAdjacentHTML("afterbegin", `<header class="bar"><a class="brand" href="#${home.id}">${brand}</a><button class="menu" type="button" aria-label="Menu"></button></header>`);
+$(".menu").onclick = () => document.body.classList.toggle("nav-open");
+document.addEventListener("click", e => { if (e.target === document.body || e.target.closest(".side a")) document.body.classList.remove("nav-open"); });
+
+/* ---------- routing: #page shows a page, #section shows its page and scrolls to it ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$(".toc a", side).forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id)); }), { rootMargin: "-15% 0px -70% 0px" });
+$$("article.page > section[id]").forEach(s => io.observe(s));
+let current = null;
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+  const page = el?.closest("article.page") || home;
+  if (page !== current) {
+    current = page;
+    pages.forEach(p => { p.hidden = p !== page; });
+    $$(".pg", side).forEach(a => a.classList.toggle("on", a.dataset.p === page.id));
+    $$(".toc", side).forEach(t => t.classList.toggle("on", t.dataset.p === page.id));
+    document.title = page === home ? baseTitle : `${page.title_} · ${baseTitle}`;
+    $$(".iso-fig", page).forEach(f => f.iso_ && isoDraw(f));
+  }
+  if (el && el !== page) el.scrollIntoView(); else scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+
+/* ---------- theme ---------- */
+$("#theme").onclick = () => { const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; root.dataset.theme = dark ? "light" : "dark"; };
+
+/* ---------- iso: zones left to right, machines hold coloured groups, blocks with a pictogram on top ---------- */
+const ISO_ICONS = {
+  app: 'M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z M4 7.5l8 4.5 8-4.5 M12 12v9',
+  server: 'M4 4h16v6H4z M4 14h16v6H4z M8 7h.01 M8 17h.01',
+  db: 'M5 6a7 3 0 1 0 14 0a7 3 0 1 0-14 0 M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6 M5 12c0 1.7 3 3 7 3s7-1.3 7-3',
+  disk: 'M3 8h18v8H3z M7 12h.01 M17 12h-6',
+  drive: 'M5 4h14v16H5z M9 8h6 M9 12h6 M12 17h.01',
+  cloud: 'M7 18h10a4 4 0 0 0 0-8a6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z',
+  network: 'M6 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M18 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M18 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M8 11l8-4 M8 13l8 4',
+  gateway: 'M5 20V9a7 7 0 0 1 14 0v11 M2 20h20 M9 14h6 M13 12l2 2-2 2',
+  globe: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0 M3 12h18 M12 3c3 3 3 15 0 18 M12 3c-3 3-3 15 0 18',
+  shield: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',
+  laptop: 'M4 6h16v10H4z M2 19h20',
+  phone: 'M8 3h8v18H8z M11 18h2',
+  desktop: 'M3 4h18v12H3z M8 20h8 M12 16v4',
+  user: 'M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M4 21c1-5 15-5 16 0',
+  chip: 'M7 7h10v10H7z M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4',
+  media: 'M3 5h18v14H3z M10 9l5 3-5 3z',
+  photo: 'M3 5h18v14H3z M3 16l5-5 4 4 3-3 6 5 M16 9h.01',
+  doc: 'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7',
+  code: 'M9 7l-5 5 5 5 M15 7l5 5-5 5',
+  api: 'M9 4c-3 0-3 2-3 4s-1 4-3 4c2 0 3 2 3 4s0 4 3 4 M15 4c3 0 3 2 3 4s1 4 3 4c-2 0-3 2-3 4s0 4-3 4',
+  terminal: 'M3 5h18v14H3z M7 10l3 2-3 2 M12 15h5',
+  pulse: 'M2 12h5l3-7 4 14 3-7h5',
+  dashboard: 'M3 4h18v12H3z M8 20h8 M6 12l3-3 3 2 4-4',
+  chart: 'M3 21h18 M6 21v-7 M11 21V9 M16 21v-5',
+  map: 'M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z M12 10h.01',
+  person: 'M5 3h14v18H5z M9.5 9a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0 M8 17c1-3 7-3 8 0',
+  search: 'M4 10a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M15 15l6 6',
+  lock: 'M6 11h12v10H6z M8 11V7a4 4 0 0 1 8 0v4 M12 15v2',
+  key: 'M3 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0 M11 12h10 M18 12v3 M21 12v2',
+  mail: 'M3 6h18v12H3z M3 6l9 7 9-7',
+  queue: 'M3 8h4v8H3z M10 8h4v8h-4z M17 8h4v8h-4z',
+  cache: 'M13 3 5 13h6l-1 8 8-10h-6z',
+  gear: 'M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9 7 7 M17 17l2.1 2.1 M4.9 19.1 7 17 M17 7l2.1-2.1',
+  bell: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z M10 21h4',
+  home: 'M3 11l9-7 9 7 M6 9v11h12V9'
+};
+const ISO_KINDS = { service: { shape: 'slab', icon: 'app' }, data: { shape: 'stack', icon: 'db' }, network: { shape: 'puck', icon: 'network' }, device: { shape: 'thin', icon: 'laptop' } };
+const ISO = { BW: 84, BD: 84, PX: 120, PY: 142, M: 26, MF: 60, TG: 90, ZG: 84, AX: [0.866, -0.5], AY: [0.866, 0.5] };
+const isoP = (x, y, z) => [x * ISO.AX[0] + y * ISO.AY[0], x * ISO.AX[1] + y * ISO.AY[1] - z];
+const isoPts = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+const isoArea = q => q.reduce((s, p, i) => { const n = q[(i + 1) % q.length]; return s + p[0] * n[1] - n[0] * p[1]; }, 0) / 2;
+function isoHull(P0) {
+  const p = [...P0].sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), lo = [], up = [];
+  for (const q of p) { while (lo.length > 1 && cr(lo.at(-2), lo.at(-1), q) <= 0) lo.pop(); lo.push(q); }
+  for (const q of p.reverse()) { while (up.length > 1 && cr(up.at(-2), up.at(-1), q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+function isoBox({ x, y, z, w, d, h }) {
+  const zt = z + h, g = [[x, y], [x + w, y], [x + w, y + d], [x, y + d]], top = g.map(q => isoP(...q, zt)), sT = Math.sign(isoArea(top));
+  const sides = g.map((a, i) => { const c = g[(i + 1) % 4], p = [isoP(...a, z), isoP(...c, z), isoP(...c, zt), isoP(...a, zt)]; return { p, ar: isoArea(p), cx: p.reduce((m, q) => m + q[0], 0) / 4 }; })
+    .filter(s => Math.sign(s.ar) === sT && Math.abs(s.ar) > .5).sort((m, n) => m.cx - n.cx);
+  return { svg: sides.map((s, i) => `<polygon class="is-f ${i ? 'is-r' : 'is-l'}" points="${isoPts(s.p)}"/>`).join('') + `<polygon class="is-f is-top" points="${isoPts(top)}"/>`, pts: g.map(q => isoP(...q, z)).concat(top) };
+}
+function isoCyl(cx, cy, r, z, h) {
+  const ring = zz => Array.from({ length: 49 }, (_, i) => { const a = i / 48 * Math.PI * 2; return isoP(cx + r * Math.cos(a), cy + r * Math.sin(a), zz); });
+  const top = ring(z + h), all = ring(z).concat(top), mid = isoP(cx, cy, z)[0];
+  return { svg: `<polygon class="is-f is-r" points="${isoPts(isoHull(all))}"/><polygon class="is-f is-l" points="${isoPts(isoHull(all.filter(p => p[0] <= mid + .01)))}"/><polygon class="is-f is-top" points="${isoPts(top)}"/>`, pts: all };
+}
+function isoIcon(name, cx, cy, zt, s) {
+  const k = s / 24, o = isoP(cx - s / 2, cy - s / 2, zt), m = [ISO.AX[0] * k, ISO.AX[1] * k, ISO.AY[0] * k, ISO.AY[1] * k].map(v => v.toFixed(4)).join(' ');
+  return `<g transform="matrix(${m} ${o[0].toFixed(1)} ${o[1].toFixed(1)})"><path class="is-ico" d="${ISO_ICONS[name]}" vector-effect="non-scaling-stroke"/></g>`;
+}
+function isoShape(n, b) {
+  const k = ISO_KINDS[n.kind || 'service'], icon = n.icon || k.icon, cx = b.x + b.w / 2, cy = b.y + b.d / 2, s = Math.min(b.w, b.d);
+  if (k.shape === 'puck') { const c = isoCyl(cx, cy, s / 2, b.z, 14); return { svg: c.svg + isoIcon(icon, cx, cy, b.z + 14, s * .52), pts: c.pts, top: b.z + 14 }; }
+  if (k.shape === 'stack') {
+    let svg = '', pts = [];
+    for (let i = 0; i < 3; i++) { const o = isoBox({ ...b, z: b.z + i * 10, h: 7 }); svg += o.svg; pts = pts.concat(o.pts); }
+    return { svg: svg + isoIcon(icon, cx, cy, b.z + 27, s * .56), pts, top: b.z + 27 };
+  }
+  const h = k.shape === 'thin' ? 7 : 16, o = isoBox({ ...b, h });
+  return { svg: o.svg + isoIcon(icon, cx, cy, b.z + h, s * .56), pts: o.pts, top: b.z + h };
+}
+function isoCheck(s) {
+  s.edges ||= [];
+  const zones = new Set(s.zones.map(z => z.id)), ids = new Set(s.nodes.map(n => n.id));
+  s.zones.forEach(z => { if (z.in && !zones.has(z.in)) throw new Error(`iso: zone "${z.id}" is in "${z.in}", which is not a zone.`); });
+  s.nodes.forEach(n => {
+    if (!zones.has(n.zone)) throw new Error(`iso: node "${n.id}" has zone "${n.zone}", which is not a zone.`);
+    if (n.kind && !ISO_KINDS[n.kind]) throw new Error(`iso: node "${n.id}" has kind "${n.kind}". Use ${Object.keys(ISO_KINDS).join(', ')}.`);
+    if (n.icon && !ISO_ICONS[n.icon]) throw new Error(`iso: node "${n.id}" has icon "${n.icon}". Use one of: ${Object.keys(ISO_ICONS).join(', ')}.`);
+  });
+  s.edges.forEach(e => { if (!ids.has(e.from) || !ids.has(e.to)) throw new Error(`iso: edge ${e.from} → ${e.to} names a node that does not exist.`); });
+}
+function isoLayout(s) {
+  isoCheck(s);
+  const { BW, BD, PX, PY, M, MF, TG, ZG } = ISO;
+  const zone = Object.fromEntries(s.zones.map(z => [z.id, z])), kids = id => s.zones.filter(z => z.in === id);
+  const inZone = id => s.nodes.filter(n => n.zone === id), tops = s.zones.filter(z => !z.in);
+  const grid = (n, cols) => { cols = Math.max(1, Math.min(cols || n, n)); return { cols, rows: Math.ceil(n / cols) || 1 }; };
+  const mach = {};
+  tops.forEach(z => {
+    const G = kids(z.id); if (!G.length) return;
+    const L = inZone(z.id), x0 = L.length ? M + PX - 4 : M, gr = G.map(t => grid(inZone(t.id).length, t.cols || 4));
+    const tw = Math.max(...gr.map(q => (q.cols - 1) * PX + BW + 28));
+    let y = M; const groups = G.map((t, i) => { const d = (gr[i].rows - 1) * PY + BD + 28, r = { z: t, x: x0, y, w: tw, d, cols: gr[i].cols }; y += d + TG; return r; });
+    mach[z.id] = { groups, L, w: x0 + tw + M, d: y - TG + MF };
+  });
+  const D = Math.max(0, ...Object.values(mach).map(m => m.d));
+  const blocks = [], plats = [], labels = [], area = {};
+  let cx = 0;
+  tops.forEach(z => {
+    const m = mach[z.id];
+    if (m) {
+      const X = cx, Y = (D - m.d) / 2;
+      area[z.id] = { x: X, y: Y, w: m.w, d: m.d, machine: true };
+      plats.push({ x: X, y: Y, z: 0, w: m.w, d: m.d, h: 16, tone: z.tone || 'n', cls: 'is-plat' });
+      labels.push({ t: z.title, at: [X + 10, Y + 16, 16], along: 'y' });
+      m.groups.forEach(g => {
+        plats.push({ x: X + g.x, y: Y + g.y, z: 16, w: g.w, d: g.d, h: 8, tone: g.z.tone || 'n', cls: 'is-tray' });
+        labels.push({ t: g.z.title, at: [X + g.x + 34, Y + g.y + g.d + 24, 16] });
+        area[g.z.id] = { x: X + g.x, y: Y + g.y, w: g.w, d: g.d };
+        inZone(g.z.id).forEach((n, i) => blocks.push({ n, tone: g.z.tone || 'n', x: X + g.x + 14 + (i % g.cols) * PX, y: Y + g.y + 14 + Math.floor(i / g.cols) * PY, z: 24 }));
+      });
+      m.L.forEach((n, i) => blocks.push({ n, tone: z.tone || 'n', x: X + M, y: Y + (i + .5) * m.d / m.L.length - BD / 2, z: 16 }));
+      cx += m.w + ZG;
+    } else {
+      const N = inZone(z.id), g = grid(N.length, z.cols || 1), Dz = Math.max(D, g.rows * PY);
+      area[z.id] = { x: cx, y: 0, w: (g.cols - 1) * PX + BW, d: Dz };
+      const yAt = r => (r + .5) * Dz / g.rows - BD / 2;
+      N.forEach((n, i) => blocks.push({ n, tone: z.tone || 'n', x: cx + (i % g.cols) * PX, y: yAt(Math.floor(i / g.cols)), z: 0 }));
+      labels.push({ t: z.title, at: [cx - 24, yAt(0) + 4, 0], along: 'y' });
+      cx += area[z.id].w + ZG;
+    }
+  });
+  blocks.forEach(b => { b.w = BW; b.d = BD; });
+  /* drawn links: inside one machine they only light up; to a block in a group they stop at the machine's edge */
+  const topOf = id => { let z = zone[id]; while (z.in) z = zone[z.in]; return z.id; };
+  const B = Object.fromEntries(blocks.map(b => [b.n.id, b])), order = Object.fromEntries(tops.map((z, i) => [z.id, i]));
+  const base = b => [b.x + BW / 2, b.y + BD / 2, b.z], links = {};
+  s.edges.forEach(e => {
+    const a = B[e.from], b = B[e.to], ta = topOf(a.n.zone), tb = topOf(b.n.zone);
+    if (ta === tb && area[ta].machine) return;
+    const end = (p, tp, q, tq) => { if (!zone[p.n.zone].in) return base(p); const R = area[tp], G = area[p.n.zone], qy = base(q)[1];
+      return [order[tq] > order[tp] ? R.x + R.w - 6 : R.x + 6, Math.max(G.y + 24, Math.min(G.y + G.d - 24, qy)), 0]; };
+    const pa = end(a, ta, b, tb), pb = end(b, tb, a, ta), key = [...pa, ...pb].map(v => Math.round(v)).join(',');
+    const L = links[key] ||= { a: pa, b: pb, ids: new Set(), dash: true };
+    L.ids.add(e.from); L.ids.add(e.to); if (!a.n.dashed && !b.n.dashed) L.dash = false;
+  });
+  return { blocks, plats, labels, links: Object.values(links) };
+}
+function isoDraw(fig) {
+  const s = fig.iso_; fig.iso_ = null;
+  let L;
+  try { L = isoLayout(s); } catch (e) { fig.insertAdjacentHTML("afterbegin", `<p class="callout warn">${esc(e.message)}</p>`); return; }
+  const ix = Object.fromEntries(s.nodes.map((n, i) => [n.id, i])), zt = Object.fromEntries(s.zones.map(z => [z.id, z.title]));
+  const kindT = n => T[n.kind || "service"];
+  const depth = b => isoP(b.x + b.w / 2, b.y + b.d / 2, 0)[1];
+  const links = L.links.map(l => { const a = isoP(...l.a), b = isoP(...l.b);
+    return `<path class="is-lk${l.dash ? ' dash' : ''}" data-ids="${[...l.ids].join(' ')}" d="M${a[0].toFixed(1)},${a[1].toFixed(1)}L${b[0].toFixed(1)},${b[1].toFixed(1)}"/>`; }).join('');
+  const plats = L.plats.map(p => `<g class="${p.cls} tone-${p.tone}">${isoBox(p).svg}</g>`).join('');
+  const blocks = [...L.blocks].sort((a, b) => depth(a) - depth(b)).map(b => {
+    const n = b.n, sh = isoShape(n, b), hull = isoHull(sh.pts), top = Math.min(...hull.map(q => q[1])), c = isoP(b.x + b.w / 2, b.y + b.d / 2, sh.top);
+    const label = `${n.title}${n.sub ? ', ' + n.sub : ''} · ${kindT(n)} · ${zt[n.zone]}${n.dashed ? ' · ' + T.onDemand : ''}`;
+    return `<g class="is-b tone-${b.tone}${n.dashed ? ' is-dash' : ''}" data-i="${ix[n.id]}" data-id="${esc(n.id)}" data-cx="${c[0].toFixed(1)}" data-cy="${c[1].toFixed(1)}" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(label)}"><g class="is-lift">${sh.svg}<polygon class="is-ring" points="${isoPts(hull)}"/><g class="is-card"><rect class="is-cd" rx="6"/><text class="is-ct" x="${c[0].toFixed(1)}" data-y="${(top + 10).toFixed(1)}">${esc(n.title)}</text></g></g></g>`;
+  }).join('');
+  const labels = L.labels.map(l => { const p = isoP(...l.at), m = l.along === 'y' ? [...ISO.AY, -ISO.AX[0], -ISO.AX[1]] : [...ISO.AX, ...ISO.AY];
+    return `<g transform="matrix(${m.join(' ')} ${p[0].toFixed(1)} ${p[1].toFixed(1)})"><text class="is-zl">${esc(l.t)}</text></g>`; }).join('');
+  const sw = t => `<i class="is-sw tone-${t}" aria-hidden="true"></i>`;
+  const leg = [...s.zones.filter(z => z.tone && z.tone !== 'n').map(z => `<span>${sw(z.tone)}${esc(z.title)}</span>`),
+    ...(s.nodes.some(n => n.dashed) ? [`<span><i class="is-sw dash" aria-hidden="true"></i>${T.onDemand}</span>`] : [])].join('');
+  const list = s.zones.filter(z => s.nodes.some(n => n.zone === z.id)).map(z => `<p class="is-zone">${sw(z.tone || 'n')}${esc(z.title)}</p><div>${s.nodes.filter(n => n.zone === z.id).map(n => `<button type="button" data-i="${ix[n.id]}" aria-pressed="false"${n.dashed ? ' class="dash"' : ''}>${esc(n.title)}</button>`).join('')}</div>`).join('');
+  const box = document.createElement("div");
+  box.innerHTML = `${leg ? `<div class="is-leg">${leg}</div>` : ''}<svg class="iso" role="group" aria-label="${esc(s.title || '')}"><g class="is-links">${links}</g><g aria-hidden="true">${plats}</g><g>${blocks}</g><g aria-hidden="true">${labels}</g></svg><div class="is-list">${list}</div><div class="is-info" aria-live="polite"><p class="muted">${T.hint}</p></div>`;
+  fig.prepend(box);
+  const svg = $(".iso", box), info = $(".is-info", box);
+  /* text keeps a readable size on screen whatever the scale; name cards are sized after their text */
+  let vb = null;
+  const text = k => {
+    $$(".is-zl", svg).forEach(t => { t.style.fontSize = 13 * k + "px"; });
+    $$(".is-card", svg).forEach(c => {
+      const t = $(".is-ct", c), r = $(".is-cd", c), fs = 14.5 * k, px = 8 * k, h = fs * 1.75, x = +t.getAttribute("x"), y = +t.dataset.y;
+      t.style.fontSize = fs + "px"; const w = t.getComputedTextLength();
+      t.setAttribute("y", (y - h / 2 + fs * .36).toFixed(1));
+      r.setAttribute("x", (x - w / 2 - px).toFixed(1)); r.setAttribute("y", (y - h).toFixed(1)); r.setAttribute("width", (w + 2 * px).toFixed(1)); r.setAttribute("height", h.toFixed(1));
+    });
+  };
+  const fit = first => {
+    if (!svg.isConnected || !svg.getBoundingClientRect().width) return;
+    if (first || !vb) { text(1.45); const b = svg.getBBox(), p = 24; vb = [b.x - p, b.y - p, b.width + 2 * p, b.height + 2 * p]; svg.setAttribute("viewBox", vb.map(v => v.toFixed(1)).join(" ")); }
+    text(Math.min(1.45, Math.max(1, vb[2] / svg.getBoundingClientRect().width)));
+  };
+  fit(true); document.fonts?.ready.then(() => fit(true));
+  new ResizeObserver(() => fit(false)).observe(box);
+  /* selecting a block lights it, its neighbours and the links it uses, and says what it does */
+  let sel = null;
+  const select = i => {
+    sel = sel === i ? null : i;
+    const n = sel === null ? null : s.nodes[sel], near = new Set(n ? [n.id] : []);
+    s.edges.forEach(e => { if (n && e.from === n.id) near.add(e.to); if (n && e.to === n.id) near.add(e.from); });
+    svg.classList.toggle("has-hl", !!n);
+    $$(".is-b", svg).forEach(g => { g.classList.toggle("is-on", near.has(g.dataset.id)); g.setAttribute("aria-pressed", String(g.dataset.id === n?.id)); });
+    $$(".is-list button", box).forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === sel)));
+    $$(".is-lk", svg).forEach(l => l.classList.toggle("is-on", !!n && l.dataset.ids.split(" ").includes(n.id)));
+    if (!n) { info.innerHTML = `<p class="muted">${T.hint}</p>`; return; }
+    const title = id => esc(s.nodes[ix[id]].title), rel = (k, es, o) => es.length ? `<p class="rel">${k}: ${es.map(e => `${title(e[o])}${e.text ? ` (${esc(e.text)})` : ''}`).join(', ')}</p>` : '';
+    info.innerHTML = `<span class="k">${esc(zt[n.zone])} · ${kindT(n)}${n.dashed ? ' · ' + T.onDemand : ''}</span><p><b>${esc(n.title)}</b>${n.sub ? ` <span class="muted">${esc(n.sub)}</span>` : ''}${n.what ? ` — ${esc(n.what)}` : ''}</p>${rel(T.from, s.edges.filter(e => e.to === n.id), 'from')}${rel(T.to, s.edges.filter(e => e.from === n.id), 'to')}`;
+  };
+  box.addEventListener("click", e => { const g = e.target.closest("[data-i]"); if (g) select(+g.dataset.i); });
+  svg.addEventListener("keydown", e => {
+    const g = e.target.closest(".is-b"); if (!g) return;
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(+g.dataset.i); return; }
+    const d = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key]; if (!d) return;
+    e.preventDefault(); let best = null, bs = Infinity;
+    $$(".is-b", svg).forEach(o => { if (o === g) return; const dx = o.dataset.cx - g.dataset.cx, dy = o.dataset.cy - g.dataset.cy, along = dx * d[0] + dy * d[1]; if (along <= 4) return;
+      const sc = along + Math.abs(dx * d[1] - dy * d[0]) * 2.2; if (sc < bs) { bs = sc; best = o; } });
+    best?.focus();
+  });
+}
+
+route();
+})();
+</script>
+</body>
+</html>
