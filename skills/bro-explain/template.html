@@ -380,7 +380,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$("article.page > section[id]").forEach(s => io.observe(s));
 let current = null;
 function route() {
-  const id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+  const id = decodeURIComponent(location.hash.slice(1)), el = id ? document.getElementById(id) : null;
   const page = el?.closest("article.page") || home;
   if (page !== current) {
     current = page;
