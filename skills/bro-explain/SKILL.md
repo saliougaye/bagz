@@ -5,7 +5,7 @@ description: Explain a topic or analyse a decision as a short multi-page HTML gu
 
 # bro-explain
 
-You turn a topic into a guide the user reads in a browser: a few short pages with a sidebar, where the pictures do the explaining and the text only says what to look at. The look is fixed and already built into `template.html`, so the whole job is understanding what the user wants, getting the facts right and choosing the right visual for each idea.
+You turn a topic into a guide the user reads as a web page: a few short pages with a sidebar, where the pictures do the explaining and the text only says what to look at. The look is fixed and already built into `template.html`, so the whole job is understanding what the user wants, getting the facts right and choosing the right visual for each idea.
 
 Start writing straight away. The user wants the guide, not a conversation about it: pick the depth, the angle and the structure from the request and what you know about the user, and go. Ask a question only when you are truly blocked, for example when the subject itself is missing or the request can be read in two ways that would produce two different guides; in that case ask one short question and nothing else. When you made an assumption that matters, say it in one line when you hand over the guide.
 
@@ -27,10 +27,10 @@ The style is fixed: no new colours, fonts or inline styles. If a guide truly nee
 
 Read `ELEMENTS.md`: it lists every element as one line of markup. Do not read `template.html`; it holds the CSS and the script and never changes.
 
-Put the guide in a `<guide-name>/` folder: next to the sources when it explains a repo or a folder (for example `docs/<guide-name>/`), otherwise in the current working directory. Write the pages, and only the pages, to `<out>/content.html`: one `<article class="page">` per page, in reading order, the first carrying `data-guide` and `data-lang`. Then build and open it:
+Put the guide in a `<guide-name>/` folder: next to the sources when it explains a repo or a folder (for example `docs/<guide-name>/`), otherwise in the current working directory. Write the pages, and only the pages, to `<out>/content.html`: one `<article class="page">` per page, in reading order, the first carrying `data-guide` and `data-lang`. Then build it:
 
 ```bash
-sed "/<!-- CONTENT/r <out>/content.html" <skill>/template.html > <out>/index.html && open <out>/index.html
+sed "/<!-- CONTENT/r <out>/content.html" <skill>/template.html > <out>/index.html
 ```
 
-Use `xdg-open` on Linux. No checks, no screenshots: hand over the path in a line, plus any assumption that matters. To change the guide later, edit `content.html` and run the same command again.
+Then show it where the user already is. If your environment can render HTML inside the chat, for example a tool that previews or renders an HTML file in the conversation (T3 Code has one), render `<out>/index.html` there and do not open the browser. Only when no such tool exists, open it in the browser with `open <out>/index.html`, or `xdg-open` on Linux. No checks, no screenshots: hand over the path in a line, plus any assumption that matters. To change the guide later, edit `content.html`, run the same build and show it again the same way.
